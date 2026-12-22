@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+service-account*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Runtime data (call records and the local calendar)
+logs/
+data/
+
+# Private interview prep, never ships with the deliverable.
+TALK-TRACK.md

@@ -1,0 +1,46 @@
+[project]
+name = "mini-jackie"
+version = "0.1.0"
+description = "Residential electrician AI voice appointment setter (Twilio + Pipecat + Deepgram + Venice + Cartesia)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pipecat-ai[deepgram,cartesia,openai,silero,webrtc]>=0.0.90",
+    "fastapi>=0.118.0",
+    "uvicorn[standard]>=0.37.0",
+    # Starlette needs this to parse request.form(). Twilio posts the call
+    # metadata (including the caller's number) as form data, so without it
+    # caller ID is silently lost.
+    "python-multipart>=0.0.20",
+    "python-dotenv>=1.1.0",
+    "twilio>=9.4.0",
+    "loguru>=0.7.3",
+    # Windows ships no system timezone database, so zoneinfo raises
+    # ZoneInfoNotFoundError for America/New_York without this.
+    "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+google = [
+    "google-api-python-client>=2.180.0",
+    "google-auth>=2.40.0",
+]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "auto" so async tests need no per-test decorator.
+asyncio_mode = "auto"
+# Pinned explicitly; pytest-asyncio warns on every run without it and is
+# changing the default in a future release.
+asyncio_default_fixture_loop_scope = "function"
